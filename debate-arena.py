@@ -14,7 +14,7 @@ st.set_page_config(page_title="Debate Arena ⚔️", layout="centered")
 
 def agent(topic, side, history):
     response = client.chat.completions.create(
-        model="llama-3.3-70b-versatile",
+        model="openai/gpt-oss-120b",
         messages=[
             {"role": "system", "content": f"""You are a passionate debater arguing {side} the topic: {topic}.
 Be persuasive, use real-world examples, challenge the opponent's weakest point.
@@ -27,7 +27,7 @@ Keep to 2-3 short punchy paragraphs. Never concede ground."""},
 
 def judge(topic, pro, con, round_num):
     response = client.chat.completions.create(
-        model="llama-3.3-70b-versatile",
+        model="openai/gpt-oss-120b",
         messages=[
             {"role": "system", "content": "You are a strict debate judge. Be specific, never vague."},
             {"role": "user", "content": f"""Topic: {topic} | Round: {round_num}
@@ -101,11 +101,11 @@ def speak_with_highlight(text, placeholder, voice="en-US-GuyNeural", rate="+10%"
     # Show plain text when done
     placeholder.markdown(text)
 
-# ── Session state ──────────────────────────────────────────
+# Session state 
 if "started" not in st.session_state:
     st.session_state.started = False
 
-# ── Setup screen ───────────────────────────────────────────
+#  Setup screen 
 st.title("⚔️ Debate Arena")
 st.caption("Two AIs argue it out. You watch.")
 
@@ -122,7 +122,7 @@ if not st.session_state.started:
             st.session_state.started = True
             st.rerun()
 
-# ── Debate screen ──────────────────────────────────────────
+# Debate screen 
 else:
     topic  = st.session_state.topic
     rounds = st.session_state.rounds
